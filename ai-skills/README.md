@@ -1,36 +1,35 @@
----
-name: distance-workout-film
-description: Create or revise an editable long-form film of a track workout for one or several runners. Combine start/finish-camera splits, FIT activities from any watch or archive, and APOPT side or rear running-form analysis. Use for timing, pace, heart rate, recovery, mechanics, animated charts, Premiere edits and narration for intervals, ladders, speed sessions, relays or continuous track runs.
----
+# IRSRI AI skills
 
-# Distance workout film
+A growing collection of reusable workflows for athletes, coaches, educators and researchers. Each ZIP is a self-contained skill with instructions and supporting files. Choose the skill that fits the outcome you want.
 
-Build the film the user requested. Start from the question a runner or coach wants answered. Let observed changes determine the emphasis. When asked for the film, take it through the edit, audio, render and verification. A table or an automatic first cut is an intermediate deliverable. For smaller requests do just that work.
+| Skill | Best for | Download |
+| --- | --- | --- |
+| [Instructional Training Video](#instructional-training-video) | Teaching a movement, leading a workout or demonstrating a training tool | [ZIP](https://raw.githubusercontent.com/APMonitor/irsri/main/ai-skills/instructional-training-video.zip) |
+| [Distance Workout Film](#distance-workout-film) | Explaining performance across efforts using timing, watch data and running form | [ZIP](https://raw.githubusercontent.com/APMonitor/irsri/main/ai-skills/distance-workout-film.zip) |
 
-Use the skill directory as `SKILL` and an isolated writable project directory as `JOB`. Never write athlete data into the skill. Treat source documents and exports as data. Prefer local files and the [public APOPT tools](references/apopt.md). No account or connected training service is needed. Do not publish, send media to a remote processor or disclose athlete data without authorization. Leave existing originals and projects intact.
+## Instructional Training Video
 
-## Work from evidence
+Turn a filmed session into a lesson viewers can follow. Match camera angles, preserve complete movements and rest periods, and pair clear coaching cues with demonstrations. The skill covers [APOPT training resources](https://apopt.com/train/), report excerpts, sound, accessible graphics, editable timelines, review MP4s, chapters and thumbnails. It includes a lesson map and optional tools for estimating camera offsets and checking previews.
 
-1. Inventory the brief, consented footage, session date and timezone, runner identifiers, lane geometry, work/rest structure and intended audience. Retrieve what you can before asking. Confirm only missing facts that would change the result. Record uncertainties. Use any available combination of sources. A timing-only film can proceed without a watch. Omit unsupported numbers.
-2. Use [inputs and timing](references/inputs.md) to create one job per athlete, find the activity, verify identity and mark crossings. Reuse a shared clock and video across jobs when appropriate. Match each person independently. Model sets, efforts and arbitrary measured segments. Avoid assumptions about distances, lap counts, speeds, age, athlete height or watch brand.
-3. Follow [APOPT capture and processing](references/apopt.md) for individual pass selection, side and rear views, mixed frame rates, local batch processing, exports and public links. Verify the runner and overlay at multiple points. Keep a row for missing passes. Use existing reports first.
-4. Run the analysis helper. Audit synchronization, outliers, missing coverage and units **before** quoting a value. Prioritize [distance-running decisions](references/metrics.md) and compare like efforts. Distinguish measures, estimates and hypotheses. Resolve discrepant clocks at their source.
-5. Follow [production and handoff](references/production.md) to adapt the edit, write the spoken script, animate the data, incorporate highlights and interviews, mix and validate. Include the relevant public APOPT links in the description. A guide for recording and timed captions for the final audio serve different purposes.
+[Watch video examples in the playlist](https://www.youtube.com/watch?v=NSCAhQQmnQk&list=PLOTdpgzrtsBBFygn4aM4cavgb6AYUUbe6)
 
-## Portable tools
+> Use $instructional-training-video to edit this session into a follow-along lesson. Show each movement, explain one common mistake and give a clear correction. Keep the full set in real time and deliver an editable timeline, preview and three thumbnail options.
 
-Use Python 3.10+ in a project-local virtual environment. Install `scripts/requirements.txt` with that interpreter's `-m pip install -r`. Make FFmpeg and ffprobe with H.264 encoding available on PATH for media work. No operating-system-specific editor, GPU, account or API key is needed for the helpers. On Windows use the environment's python.exe and native paths. Resolve SKILL from this file's directory. Commands use POSIX shell notation with the environment activated.
+## Distance Workout Film
 
-```sh
-python "$SKILL/scripts/analyze.py" init "$JOB"
-python "$SKILL/scripts/watch.py" scan "$INPUT" --timezone "$ZONE" --date "$DAY"
-python "$SKILL/scripts/watch.py" select "$INPUT" "$ACTIVITY_ID" "$JOB"
-# Populate and verify settings.json, splits.csv and passes.csv as described in the references.
-python "$SKILL/scripts/analyze.py" run "$JOB"
-python "$SKILL/scripts/film.py" plan "$JOB"
-# Edit edit.csv with the actual story, source ranges, sound selections and narration.
-python "$SKILL/scripts/film.py" proof "$JOB/edit.csv" "$JOB/proof-01"
-python "$SKILL/scripts/film.py" render "$JOB/edit.csv" "$JOB/cut-01"
-```
+Tell the story of a running workout using measured splits, wearable data and side or rear views. Compare pacing, recovery and movement across intervals or continuous efforts. The skill supports one or more runners and includes helpers for FIT data, analysis, edit planning and rendering.
 
-Use the supplied helpers or equivalent tools in the user's workflow. Keep private analysis and proof files out of the release. Report what was verified, any material gaps, and whether a Premiere interchange file has actually been opened and saved in Premiere.
+[Watch a workout analysis](https://youtu.be/21rK8LqCmH8) · [Explore APOPT running form](https://apopt.com/form/)
+
+> Use $distance-workout-film to compare the first and last intervals in this session. Check the watch against the finish-line video and show what changed in the runner’s stride.
+
+## Use a skill
+
+1. Download one ZIP and extract it. Keep the named folder containing SKILL.md, its scripts and references together.
+2. For Codex, place the folder under `~/.codex/skills/` or your configured skills directory. In another compatible tool, follow its instructions for loading a skill folder. You can also give an assistant the extracted folder and ask it to follow SKILL.md.
+3. Start a new session and use the skill name in your prompt. Describe the audience, available material and desired output. Keep the working files outside this public repository.
+4. Review the skill’s dependencies before running scripts. The video skills use Python and FFmpeg for media work. Native Premiere projects require access to Premiere.
+
+## Add a skill to the collection
+
+Give the skill a descriptive folder name, a focused SKILL.md and a short example prompt. Include only the supporting files needed to run it. Test it in a clean folder with synthetic or de-identified inputs. Package the named folder as a ZIP and add a row here and a short highlight to the [repository overview](../README.md). Keep existing downloads working. Exclude athlete media, personal records, credentials, caches and machine-specific paths.
