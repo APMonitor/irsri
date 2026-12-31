@@ -23,15 +23,21 @@ For track intervals, film the timing line continuously and record the measured d
 - **Data-Driven Athletics** — [Interactive book](https://apopt.com/book/) · [Download the PDF](https://apopt.com/book/pdf/data-driven-athletics.pdf) · [Course](https://apopt.com/course/) · [Practice datasets](https://apopt.com/data/)
 - **Distance training** — [Roadrunner Junior Club planner](https://apopt.com/train/) · [Printable training plans and handbooks](https://apopt.com/train/pdf/)
 
-## AI skills
+## IRSRI AI skill collection
 
-[Distance Workout Film](ai-skills/distance-workout-film/SKILL.md) combines camera-timed splits, wearable data and APOPT form analysis into an editable workout film. It supports one or more runners, mixed distances, continuous efforts and repeated intervals. It can use FIT files from Garmin, COROS, Zepp and other devices. Available measurements depend on the recording.
+Explore a growing library of reusable AI skills for coaching, instruction and sports research. Each skill packages a workflow, practical examples and supporting tools. [Browse the catalog, installation steps and contribution guide](ai-skills/).
 
-See the [skill catalog and setup instructions](ai-skills/) to get started or contribute another skill.
+### Instructional Training Video
 
-### Example · 12 × 1 km at BYU
+Create a lesson athletes can follow in real time. The workflow covers multicamera editing, clear movement cues, [APOPT training resources](https://apopt.com/train/), form reports, preview videos and YouTube thumbnails. Adapt it to different sports, ability levels and teaching formats.
 
-[Watch Isaac Hedengren train with Coach Ed Eyestone](https://youtu.be/21rK8LqCmH8). The film follows 36 laps and examines how cadence, step length and heart rate changed when Isaac ran his fastest kilometer on rep 10.
+[Download Instructional Training Video](https://raw.githubusercontent.com/APMonitor/irsri/main/ai-skills/instructional-training-video.zip) · [Watch video examples in the playlist](https://www.youtube.com/watch?v=NSCAhQQmnQk&list=PLOTdpgzrtsBBFygn4aM4cavgb6AYUUbe6)
+
+### Distance Workout Film
+
+Combine camera-timed splits, wearable data and APOPT running-form analysis in an editable workout film. Compare pacing, recovery and technique across repeated intervals or continuous efforts. Use one or more runners and the measurements available from their recordings.
+
+[Download Distance Workout Film](https://raw.githubusercontent.com/APMonitor/irsri/main/ai-skills/distance-workout-film.zip) · [Watch a 12 × 1 km workout analysis](https://youtu.be/21rK8LqCmH8)
 
 ## Working with athlete data
 
